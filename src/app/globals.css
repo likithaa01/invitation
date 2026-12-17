@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-cormorant);
+  --font-serif: var(--font-cormorant);
+  --font-display: var(--font-cinzel);
+  --color-cream: var(--cream);
+  --color-olive: var(--olive);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-beige: var(--beige);
+  --color-parchment: var(--parchment);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+}
+
+:root {
+  --radius: 0.625rem;
+  --border: #d8c79a;
+  --ring: #b8860b;
+  --input: #d8c79a;
+  --background: #fbf5e6;
+  --foreground: #3f4a2c;
+  --cream: #fbf5e6;
+  --olive: #4a5a30;
+  --olive-soft: #6b7a4a;
+  --gold: #b8860b;
+  --gold-deep: #8a6512;
+  --gold-light: #e2c179;
+  --beige: #efe3c6;
+  --parchment: #f6ecd4;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--cream);
+    color: var(--olive);
+    font-family: var(--font-cormorant), Georgia, serif;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(184, 134, 11, 0.07), transparent 60%),
+      radial-gradient(circle at 50% 100%, rgba(184, 134, 11, 0.05), transparent 55%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-cinzel), Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+  ::selection {
+    background: rgba(184, 134, 11, 0.25);
+  }
+}
+
+@layer components {
+  .card-paper {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.75), rgba(246, 236, 212, 0.9)),
+      var(--cream);
+    border: 1px solid rgba(184, 134, 11, 0.35);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.8) inset,
+      0 18px 40px -28px rgba(90, 70, 20, 0.55);
+  }
+
+  .gold-frame {
+    position: relative;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--parchment), var(--parchment)) padding-box,
+      linear-gradient(140deg, #e6c477, #a97c17 35%, #f0dca6 60%, #a97c17) border-box;
+    border-radius: 6px;
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(184, 134, 11, 0.85),
+      transparent
+    );
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(120deg, #8a6512, #d9b45f 35%, #8a6512 65%, #c99b3a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-shadow-soft {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+  .drop-float {
+    animation: dropFloat 7s ease-in-out infinite;
+  }
+  .parchment-texture {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184, 134, 11, 0.06), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(74, 90, 48, 0.05), transparent 45%);
+  }
+}
+
+@keyframes dropFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+.animate-sway {
+  animation: sway 8s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
